@@ -1,0 +1,193 @@
+/* styles.css — page layout for Wren and the Moon Lantern: the painted
+   stage, the dialogue box that floats over its foot, the inventory strip
+   beneath it, and the little hover tag that follows the mouse. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #10131f;
+  color: #e8e4d8;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#game {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 8px 4px;
+}
+
+#stage {
+  position: relative;
+  line-height: 0;
+}
+
+#scene {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px 6px 0 0;
+  background: #171f3d;
+}
+
+#tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(16, 18, 30, 0.88);
+  color: #ffe1a0;
+  border: 1px solid rgba(255, 225, 160, 0.5);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 14px;
+  line-height: 1.3;
+  opacity: 0;
+  transition: opacity 0.12s;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+#tooltip.show { opacity: 1; }
+
+#dialogue {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 16px;
+  background: rgba(14, 15, 26, 0.88);
+  border: 1px solid rgba(232, 228, 216, 0.35);
+  border-radius: 8px;
+  padding: 12px 18px 10px;
+  line-height: 1.45;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s;
+  z-index: 4;
+}
+
+#dialogue.show { opacity: 1; }
+
+#speaker {
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  font-size: 15px;
+  margin-bottom: 2px;
+  color: #9fd8d2;
+}
+
+#speaker[data-who="Bram"] { color: #a9bde0; }
+#speaker[data-who="Marmalade"] { color: #f0a35e; }
+#speaker[data-who="Narration"] { color: #b9b4a4; }
+
+#line {
+  margin: 0;
+  font-size: 20px;
+  min-height: 29px;
+}
+
+#speaker[data-who="Narration"] + #line { font-style: italic; }
+
+#hint {
+  text-align: right;
+  font-size: 12px;
+  color: rgba(232, 228, 216, 0.45);
+  font-style: italic;
+}
+
+#endcard {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s;
+  z-index: 6;
+}
+
+#endcard.show { opacity: 1; pointer-events: auto; }
+
+.end-title {
+  font-size: 30px;
+  color: #ffe9b0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+  margin-bottom: 8px;
+}
+
+#again {
+  font: inherit;
+  font-size: 16px;
+  background: rgba(14, 15, 26, 0.85);
+  color: #ffe1a0;
+  border: 1px solid rgba(255, 225, 160, 0.6);
+  border-radius: 6px;
+  padding: 6px 18px;
+  cursor: pointer;
+}
+
+#again:hover { background: rgba(50, 44, 26, 0.9); }
+
+#bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #1d2133;
+  border: 1px solid rgba(232, 228, 216, 0.18);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  padding: 8px 12px;
+  min-height: 68px;
+}
+
+#inventory {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+#inventory .empty {
+  color: rgba(232, 228, 216, 0.5);
+  font-style: italic;
+  font-size: 15px;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  width: 76px;
+  padding: 5px 2px 3px;
+  background: #262b42;
+  border: 2px solid rgba(232, 228, 216, 0.25);
+  border-radius: 8px;
+  color: #e8e4d8;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.slot svg { width: 34px; height: 34px; }
+
+.slot:hover { border-color: rgba(255, 225, 160, 0.7); }
+
+.slot.selected {
+  border-color: #ffca7a;
+  background: #3a3520;
+  box-shadow: 0 0 10px rgba(255, 202, 122, 0.45);
+}
+
+#goal {
+  margin-left: auto;
+  text-align: right;
+  font-size: 15.5px;
+  color: #ffe1a0;
+}
+
+#howto {
+  margin: 6px 2px 2px;
+  font-size: 13.5px;
+  color: rgba(232, 228, 216, 0.55);
+  font-style: italic;
+}

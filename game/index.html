@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wren and the Moon Lantern — a point and click story</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="game">
+  <div id="stage">
+    <canvas id="scene" width="1280" height="720"></canvas>
+    <div id="tooltip"></div>
+    <div id="endcard">
+      <div class="end-title">The Moon Lantern is up</div>
+      <button id="again" type="button">Play again</button>
+    </div>
+    <div id="dialogue">
+      <div id="speaker">Wren</div>
+      <p id="line"></p>
+      <div id="hint">click to continue</div>
+    </div>
+  </div>
+  <div id="bar">
+    <div id="inventory"></div>
+    <div id="goal"></div>
+  </div>
+  <p id="howto">Click a place or a thing and Wren will walk to it. Click an inventory item to hold it up, then click where to use it.</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
